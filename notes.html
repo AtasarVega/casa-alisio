@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup notes: adding AI Connect to a static page</title>
+  <meta name="description" content="What I ran into when adding AI Connect to a static site for the first time, with a suggested doc fix for each point.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the notes</a>
+
+  <header class="wrap top">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0f5e6b"/><circle cx="15" cy="12" r="5" fill="#f2b84b"/><path d="M3 19c4-3 8-3 12 0s8 3 12 0v3a15 15 0 0 1-24 0z" fill="#fbf7f0"/></svg>
+      Casa Alisio
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html">Guest guide</a>
+      <a href="notes.html" aria-current="page">Setup notes</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap notes">
+    <h1>Setup notes</h1>
+    <p class="lead">I added AI Connect to a static page for the first time and wrote down where I got stuck. Each point has a suggested doc fix.</p>
+
+    <p>I'm Atasar Vega. I built the <a href="index.html">Casa Alisio guest guide</a> as a plain HTML page with the AI Connect Web Components. A site owner with a small static site would go the same way, so these are the things a support team is likely to hear about.</p>
+
+    <p>One limit to be upfront about. I could not open tensorpass.app/docs from Spain on 12 December. On LaLiga match days, Spanish providers block ranges of Cloudflare IP addresses under a court order, and the docs site was caught in that. So everything here is based on the repository's own docs and source, read at commit <code>851e223</code> on <code>main</code>. If the docs site already covers a point, the fix is only needed in the README.</p>
+
+    <h2>What I did</h2>
+    <ol>
+      <li>Read the "Add it to your site" and "Web Components quickstart" sections of the root <code>README.md</code>, and <code>packages/elements/README.md</code>.</li>
+      <li>Copied the jsDelivr script tag and pinned it to <code>@0.1.21</code>, as the elements README suggests.</li>
+      <li>Added <code>&lt;aiconnect-chat variant="popup"&gt;</code> and <code>&lt;aiconnect-search&gt;</code>, without an <code>mcp</code> attribute because the page has no server.</li>
+      <li>Put the house facts in the <code>system</code> attribute, and added <code>heading</code>, <code>intro</code>, <code>placeholder</code>, <code>suggestions</code>, <code>launcher-label</code>, <code>persist</code> and <code>credit</code>.</li>
+      <li>Set two <code>--aic-*</code> colour tokens so the chat matches the page.</li>
+      <li>Served the folder with <code>python3 -m http.server</code> and checked that the script loads, the search bar draws and the chat button appears, on desktop and at phone width.</li>
+    </ol>
+
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.21/dist/aiconnect-elements.js" defer&gt;&lt;/script&gt;
+
+&lt;aiconnect-chat variant="popup" credit
+  heading="Casa Alisio guest help"
+  system="You answer only from these facts: ..."
+  suggestions='["What time is check-in?", "Is there parking?"]'&gt;&lt;/aiconnect-chat&gt;</code></pre>
+
+    <p>That is the whole integration. No site key, no build step, no server. It worked on the first load, which is the best thing I can say about a quickstart.</p>
+
+    <h2>What was unclear or easy to get wrong</h2>
+
+    <section class="card">
+      <h3>1. Every example has <code>mcp="/api/mcp"</code></h3>
+      <p>All the Web Components samples include <code>mcp="/api/mcp"</code>. On a static site there is no such address. I was not sure if the chat would work without it. It does: the root README says a module needs tools only if the feature reads your site's data, but that line sits far below the quickstart.</p>
+      <p class="where">README.md lines 27 and 208 to 214 (samples), line 570 (the sentence that answers it).</p>
+      <p class="fix"><strong>Suggested fix:</strong> add a second sample to the quickstart with only <code>system</code>, and one line: "No server? Leave <code>mcp</code> out. The chat answers from <code>system</code> alone."</p>
+    </section>
+
+    <section class="card">
+      <h3>2. The attribute list is only on the docs site</h3>
+      <p>The README says the Web Components guide lists every attribute. Without the docs site I had to read the source to find them. Two are easy to miss. The header text is <code>heading</code>, not <code>title</code> as in React, because <code>title</code> would show as a browser tooltip. And the chat has <code>launcher-label</code>, <code>hide-launcher</code>, <code>open</code> and <code>persist</code>, which the READMEs don't name.</p>
+      <p class="where">packages/elements/src/moduleAttributes.ts lines 7 and 14 to 17, ChatElement.tsx line 23.</p>
+      <p class="fix"><strong>Suggested fix:</strong> put a short attribute table in <code>packages/elements/README.md</code>. It is the page people see on npm, and it works when the docs site doesn't.</p>
+    </section>
+
+    <section class="card">
+      <h3>3. JSON attributes fail quietly</h3>
+      <p><code>suggestions</code> takes a JSON list inside a single-quoted attribute. A suggestion like <code>What's nearby?</code> ends the attribute early at the apostrophe. The element then drops the attribute and only logs an error in the console. On the page, the suggestions are simply missing.</p>
+      <p class="where">packages/elements/src/moduleAttributes.ts lines 19 to 34.</p>
+      <p class="fix"><strong>Suggested fix:</strong> one line next to the sample: "The value must be valid JSON. Write an apostrophe as <code>&amp;#39;</code>. If suggestions don't show, check the browser console."</p>
+    </section>
+
+    <section class="card">
+      <h3>4. Is a site key needed?</h3>
+      <p>No. Without a key, a visitor who has no wallet is offered the OpenRouter sign-in only. The TensorPass plan sign-in appears when the site passes a key. I confirmed the first part on this page: the chat shows "Sign in with OpenRouter" with no key set. The README explains this, but in a later section about web accounts, not in the quickstart.</p>
+      <p class="where">README.md line 223, packages/elements/src/pageClient.ts lines 4 to 6.</p>
+      <p class="fix"><strong>Suggested fix:</strong> add to the quickstart: "A site key is optional. Add <code>data-site-key</code> to the script tag to also offer the TensorPass plan."</p>
+    </section>
+
+    <section class="card">
+      <h3>5. The loader needs <code>data-elements-src</code></h3>
+      <p>Both READMEs present <code>aiconnect-loader.js</code> as the light option. Neither says that each element then needs a <code>data-elements-src</code> attribute with the address of the full script. I tested it: with only the loader script, no chat button is drawn and the console says "&lt;aiconnect-chat&gt; needs data-elements-src". With the attribute added, the button appears. I searched the repo's Markdown and HTML files for the attribute name and found nothing.</p>
+      <p class="where">packages/elements/src/loader/index.ts lines 7 and 87 to 91.</p>
+      <p class="fix"><strong>Suggested fix:</strong> show a loader sample in <code>packages/elements/README.md</code>:</p>
+      <pre><code>&lt;script src=".../dist/aiconnect-loader.js" defer&gt;&lt;/script&gt;
+&lt;aiconnect-chat variant="popup"
+  data-elements-src=".../dist/aiconnect-elements.js"&gt;&lt;/aiconnect-chat&gt;</code></pre>
+    </section>
+
+    <section class="card">
+      <h3>6. Tools without a server are possible, but not shown for the elements</h3>
+      <p>The source says an element has a <code>tools</code> property that takes an object with <code>listTools</code> and <code>callTool</code>, "for a page without an MCP server". The README mentions <code>tools</code> for the React modules only. I found no sample for the elements, so I left tools out of this demo and kept to the system prompt.</p>
+      <p class="where">packages/elements/src/ModuleElement.tsx lines 37 to 45, README.md lines 394 and 570.</p>
+      <p class="fix"><strong>Suggested fix:</strong> a ten-line sample that sets <code>element.tools</code> with one small tool. Static sites would use it a lot.</p>
+    </section>
+
+    <section class="card">
+      <h3>7. The React README sample throws when copied</h3>
+      <p>I did not use React here, but I read its README to compare. The sample imports <code>AiConnectProvider</code> and then renders <code>AiChatPanel</code> on its own. Copied as shown, it throws "useAiConnect must be used inside AiConnectProvider".</p>
+      <p class="where">packages/react/README.md lines 9 to 14, packages/react/src/AiConnectProvider.tsx line 90.</p>
+      <p class="fix"><strong>Suggested fix:</strong> create the client with <code>new AiConnect()</code> and wrap the panel in <code>&lt;AiConnectProvider client={client}&gt;</code>, as the root README's quickstart does.</p>
+    </section>
+
+    <section class="card">
+      <h3>8. The integration skill lists three languages, the code has five</h3>
+      <p>The Claude Code skill says the provider's <code>locale</code> takes <code>en</code>, <code>fr</code>, <code>he</code>. The code has <code>en, fr, he, ar, zh</code>, and the root README also names five languages. An agent following the skill would tell a site owner that Arabic and Chinese are not available.</p>
+      <p class="where">integrations/claude-code/skills/aiconnect-integrate/SKILL.md line 93, packages/react/src/pickerMessages.ts line 410, README.md line 448.</p>
+      <p class="fix"><strong>Suggested fix:</strong> change the list in the skill to <code>en</code>, <code>fr</code>, <code>he</code>, <code>ar</code>, <code>zh</code>.</p>
+    </section>
+
+    <h2>What these notes cover</h2>
+    <p>Setup only, up to the point where the chat is on the page and asks the visitor to connect an AI account. They say nothing about answer quality. Points 1 to 6 come from building this page. Points 7 and 8 come from reading the repo. Separately, while reading the code I found a bug in how the chat shows a list written under a list item, and reported it with a failing test: <a href="https://github.com/tensorpass/aiconnect/issues/352">issue #352</a>.</p>
+
+    <p><a href="index.html">Back to the guest guide</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Casa Alisio is not a real property. This site is a demo of <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>, the open-source SDK by TensorPass.</p>
+      <p>Built by Atasar Vega.</p>
+    </div>
+  </footer>
+</body>
+</html>

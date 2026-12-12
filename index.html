@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Alisio guest guide</title>
+  <meta name="description" content="Guest guide for Casa Alisio, a fictitious holiday apartment in Gran Canaria. A demo of the AI Connect chat and search elements.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- The facts the assistant answers from. Sets the `system` attribute on both elements. -->
+  <script src="guide.js" defer></script>
+  <!-- AI Connect Web Components, pinned to one release. No site key and no server needed. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.21/dist/aiconnect-elements.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the guide</a>
+
+  <header class="wrap top">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0f5e6b"/><circle cx="15" cy="12" r="5" fill="#f2b84b"/><path d="M3 19c4-3 8-3 12 0s8 3 12 0v3a15 15 0 0 1-24 0z" fill="#fbf7f0"/></svg>
+      Casa Alisio
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Guest guide</a>
+      <a href="notes.html">Setup notes</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Welcome to Casa Alisio</h1>
+        <p>Everything you need for your stay in Gran Canaria: getting in, getting online, and where to find the beach. Two bedrooms, first floor, eight minutes from the sand.</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 480 320" role="img" aria-label="Illustration of a white apartment building with a blue door beside the sea, under a low sun">
+        <rect width="480" height="320" fill="#fde9c4"/>
+        <circle cx="360" cy="96" r="46" fill="#f2b84b"/>
+        <path d="M0 190h480v130H0z" fill="#2f8f9d"/>
+        <path d="M0 204c40-10 80 10 120 0s80-10 120 0 80 10 120 0 80-10 120 0v116H0z" fill="#0f5e6b"/>
+        <path d="M0 262c60-22 150-26 240-8s170 12 240-6v72H0z" fill="#f4dcae"/>
+        <rect x="70" y="112" width="150" height="150" rx="4" fill="#ffffff"/>
+        <rect x="62" y="104" width="166" height="12" rx="3" fill="#c96f4a"/>
+        <rect x="92" y="136" width="34" height="38" rx="3" fill="#bfe1e6"/>
+        <rect x="164" y="136" width="34" height="38" rx="3" fill="#bfe1e6"/>
+        <rect x="84" y="176" width="50" height="6" fill="#1d2a30"/>
+        <rect x="156" y="176" width="50" height="6" fill="#1d2a30"/>
+        <rect x="128" y="204" width="34" height="58" rx="3" fill="#1f6fb2"/>
+        <circle cx="155" cy="234" r="2.5" fill="#f2b84b"/>
+        <rect x="170" y="222" width="12" height="16" rx="2" fill="#55646b"/>
+        <path d="M290 262c-4-40 2-70 14-96" stroke="#7a5a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M304 166c-26-14-48-8-60 6 22-4 40 0 60-6zm0 0c8-28 30-38 50-34-20 8-34 18-50 34zm0 0c26-6 46 6 52 22-18-12-32-16-52-22zm0 0c-12-24-34-30-50-24 20 4 34 12 50 24z" fill="#3f8f5a"/>
+      </svg>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><span>Check-in</span><strong>15:00 to 22:00</strong></li>
+      <li><span>Check-out</span><strong>by 11:00</strong></li>
+      <li><span>Wi-Fi</span><strong>CasaAlisio-Guest</strong></li>
+      <li><span>Emergency</span><strong>112</strong></li>
+    </ul>
+
+    <section class="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask the guide</h2>
+      <p>Type a question and get an answer taken from this page. You can also use the chat button in the corner.</p>
+      <aiconnect-search credit
+        placeholder="Ask about your stay"
+        suggestions='["What time is check-in?", "Is there parking?", "How do I get from the airport?"]'></aiconnect-search>
+      <p class="small">The answers run on your own AI account, so the first time you will be asked to connect one: the AI Wallet browser extension, the TensorPass app, or an OpenRouter sign-in. Nothing to set up on our side, and your account details stay with you.</p>
+    </section>
+
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#arrival">Arrival</a></li>
+        <li><a href="#check-in">Self check-in</a></li>
+        <li><a href="#getting-there">Getting there</a></li>
+        <li><a href="#parking">Parking</a></li>
+        <li><a href="#wifi">Wi-Fi</a></li>
+        <li><a href="#rules">House rules</a></li>
+        <li><a href="#rubbish">Rubbish</a></li>
+        <li><a href="#nearby">Beach and shops</a></li>
+        <li><a href="#emergency">Emergencies</a></li>
+        <li><a href="#checkout">Checkout</a></li>
+      </ul>
+    </nav>
+
+    <div class="guide">
+      <section class="card" id="arrival">
+        <h2>Arrival times</h2>
+        <ul>
+          <li>Check-in from <strong>15:00 to 22:00</strong>.</li>
+          <li>Check-out by <strong>11:00</strong>.</li>
+          <li>Early check-in or late check-out is sometimes possible. Ask the host the day before.</li>
+          <li>Arriving after 22:00 is fine. Please keep quiet in the stairwell.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="check-in">
+        <h2>Self check-in</h2>
+        <ol>
+          <li>Find the key box on the wall, to the right of the blue front door.</li>
+          <li>Enter the 4-digit code. The host sends it by message on the morning of your arrival.</li>
+          <li>Take the keys, close the box and scramble the dials.</li>
+          <li>Large key: street door. Small key: apartment.</li>
+          <li>Go up one flight of stairs to the first floor, door B. There is no lift.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="getting-there">
+        <h2>Getting there from the airport</h2>
+        <p>From Gran Canaria Airport (LPA), take the GC-1 motorway southbound. The drive takes about 25 minutes.</p>
+        <ul>
+          <li><strong>Taxi:</strong> the easiest option. The rank is outside arrivals and taxis use a meter.</li>
+          <li><strong>Car:</strong> follow the map pin the host sends with your booking confirmation.</li>
+          <li>There is no direct bus to the door.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="parking">
+        <h2>Parking</h2>
+        <ul>
+          <li>No private space. Street parking only.</li>
+          <li><strong>White lines:</strong> free.</li>
+          <li><strong>Blue lines:</strong> paid during the day.</li>
+          <li><strong>Yellow lines</strong> and garage doors: never.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="wifi">
+        <h2>Wi-Fi</h2>
+        <ul>
+          <li>Network: <strong>CasaAlisio-Guest</strong></li>
+          <li>Password: on the card on the fridge.</li>
+          <li>The router is on the shelf under the TV. If the connection drops, switch it off, wait 30 seconds and switch it on again.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="rules">
+        <h2>House rules</h2>
+        <ul>
+          <li>Quiet hours from 22:00 to 08:00.</li>
+          <li>No smoking inside. The balcony is fine, and there is an ashtray.</li>
+          <li>No parties or events. Maximum 4 guests.</li>
+          <li>No pets.</li>
+          <li>Rinse off sand at the beach showers before you come in.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="rubbish">
+        <h2>Rubbish and recycling</h2>
+        <p>The street containers are about 50 metres to the left as you leave the building.</p>
+        <ul>
+          <li><strong>Yellow:</strong> plastic, cans and cartons.</li>
+          <li><strong>Blue:</strong> paper and cardboard.</li>
+          <li><strong>Green igloo:</strong> glass.</li>
+          <li><strong>Grey:</strong> everything else, in the evening after 20:00.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="nearby">
+        <h2>Beach and shops nearby</h2>
+        <ul>
+          <li><strong>Beach:</strong> 8 minutes on foot, downhill. Sand and a promenade. Mornings are calmer; it often gets windy in the afternoon.</li>
+          <li><strong>Supermarket:</strong> 3 minutes on foot, open Monday to Saturday.</li>
+          <li><strong>Bakery cafe:</strong> next to the supermarket.</li>
+          <li><strong>Pharmacy:</strong> same street, look for the green cross.</li>
+          <li><strong>Cash machines:</strong> on the promenade.</li>
+        </ul>
+      </section>
+
+      <section class="card alert" id="emergency">
+        <h2>Emergencies</h2>
+        <p><span class="big">112</span><br>Police, fire and ambulance. Free to call, and operators speak English.</p>
+        <p>Not urgent (no hot water, lost key, power cut)? Message the host in the booking platform chat or at host@casa-alisio.example. The fuse box is behind the front door. The first-aid kit and fire extinguisher are in the cupboard beside it.</p>
+      </section>
+
+      <section class="card" id="checkout">
+        <h2>Checkout steps</h2>
+        <ol>
+          <li>Wash up the dishes.</li>
+          <li>Take the rubbish to the containers.</li>
+          <li>Leave used towels in the shower tray. No need to strip the beds.</li>
+          <li>Close the windows. Switch off lights and fans.</li>
+          <li>Lock up, put both keys back in the key box and scramble the dials.</li>
+          <li>Be out by 11:00.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Casa Alisio is not a real property. This page is a demo of <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>, the open-source SDK by TensorPass.</p>
+      <p>Built by Atasar Vega. <a href="notes.html">Read the setup notes</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Floating chat. Same facts as the search bar; `persist` keeps the conversation for the tab's visit. -->
+  <aiconnect-chat variant="popup" credit persist="casa-alisio"
+    heading="Casa Alisio guest help"
+    intro="Hi! Ask me anything about your stay at Casa Alisio."
+    placeholder="Ask about your stay"
+    launcher-label="Ask about your stay"
+    suggestions='["What time is check-in?", "Is there parking?", "How do I get from the airport?", "Where do I leave the keys?"]'></aiconnect-chat>
+</body>
+</html>
